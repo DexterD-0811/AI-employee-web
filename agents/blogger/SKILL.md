@@ -193,16 +193,21 @@ How to write:
    `little-faith-club`, access `push`), clone it as that tool says into
    `/home/claude/little-faith-club`, and run `npm ci` there. If it's already
    cloned this run, `git fetch --depth=50 origin main` instead.
-2. Make a branch `blog/<slug>` from `origin/main` and add the post.
+2. Make a branch `blog-<slug>` from `origin/main` (not `blog/<slug>`: the repo already has a branch called
+   `blog`, so git refuses that name) and add the post at the top of `BLOG_POSTS`.
+   Give it `art: [left, middle, right]` (three of the club's own pictures, usually
+   `/art/cards/<name>.jpg` or `/storybook/<story>/tall.jpg`; the middle one shows
+   largest), then make its banner with `node scripts/blog/render-banners.mjs <slug>`
+   and commit `public/art/blog/<slug>.jpg`. `npm test` fails without it.
 3. Check: `npm test`, then `npm run build`. If the build stops with a Next.js
    "SecurityFatalError" upgrade message, run the build once more (it's an
    upgrade nudge; don't run the upgrade). Start the site
    (`npx next start -p 3000` in the background, wait a few seconds), run
    `npm run smoke`, then stop the server. Fix anything your post broke. Change
-   nothing outside `src/lib/content/blog.mjs`. If the checks won't pass, don't
+   nothing outside `src/lib/content/blog.mjs` and the post's banner. If the checks won't pass, don't
    merge.
 4. Commit (`Blog: <title>`) and push:
-   `git -c push.negotiate=true push -u origin blog/<slug>`.
+   `git -c push.negotiate=true push -u origin blog-<slug>`.
 5. Open and merge the pull request with the GitHub REST API (`gh api`;
    GraphQL isn't available): `POST repos/DexterD-0811/little-faith-club/pulls`
    (title `Blog: <title>`, head `blog/<slug>`, base `main`), then
